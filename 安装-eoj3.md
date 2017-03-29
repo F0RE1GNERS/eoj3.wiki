@@ -1,2 +1,72 @@
 这里将简述 eoj3 复杂的安装过程。
 
+1. 准备工作：安装 apache2、mysql、python3 等。
+2. 安装 wsgi: `apt-get install libapache2-mod-wsgi-py3`。
+3. 创建 apache2 配置文件：`vim /etc/apache2/sites-available/eoj.conf`:
+```
+<VirtualHost *:80>
+    ServerName www.yourdomain.com
+    <Directory /home/eoj3/static>
+        Require all granted
+    </Directory>
+    WSGIScriptAlias / /home/eoj3/eoj3/wsgi.py
+    <Directory /home/eoj3/eoj3>
+        <Files wsgi.py>
+            Require all granted
+        </Files>
+    </Directory>
+</VirtualHost>
+```
+4. `cp local_settings.example.py local_settings.py`。记住一定要修改密钥。
+5. 创建目录 data 和 upload，打开权限。
+```
+mkdir data upload
+chgrp -R www-data data
+chmod -R g+w data
+chgrp -R www-data upload
+chmod -R g+w upload
+```
+6. 编译 scss：
+```
+sudo apt-get install ruby-sass
+cd static/css
+scss main.scss:main.css
+```
+7. 终于，开始安装 Python 相关包：`pip3 install -r requirements.txt`。
+8. MySQL 迁移：
+```
+apt-get install libmysqlclient-dev
+mysql -u root -p
+set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关）
+CREATE DATABASE eoj DEFAULT CHARACTER SET utf8;
+DROP DATABASE eoj;   (in case you want to delete)
+python3 manage.py makemigrations
+python3 manage.py migrate
+```
+9. 启动！
+```
+a2ensite eoj
+service apache2 reload
+```
+
+应该已经可以访问了，你可以尝试一下！
+
+下面安装判题服务器：
+
+安装 docker，然后执行 `docker pull registry.cn-hangzhou.aliyuncs.com/ultmaster/ejudge:v1`。
+
+你可以通过 `docker images` 命令查看新下载的镜像的 ID，然后启动它：`docker run -it -p 4999:4999 <id>`。这条命令将打开 4999 端口，也就是说你的判题服务器将在 4999 端口供访问。
+
+_提示：你可能会发现这时你的终端跑到的容器里面，你可以通过 `Ctrl + P + Q` 弹出，不要按 `Ctrl + D`！_
+
+配置判题服务器的密钥。这一步需小心，因为密钥一旦配置，需要密钥才能修改。访问判题服务器的 `/reset`，会返回一个 json。记下返回的密钥。如果返回速度较慢，请稍作等待。不可刷新：一旦刷新将无法访问！
+
+_提示：无法访问的补救方法：删除容器，重新启动，这里不再赘述。_
+
+## 初始化 eoj3
+
+第一个在 eoj3 上注册的用户将自动成为超级管理员。超级管理员拥有修改管理员权限的权限。
+
+请在 Backstage -> Server 下添加判题服务器。IP 形如 xxx.xx.xx.xx。创建完成后切勿随机点击后面的 Refresh 和 Delete。Delete 功能显然，Refresh 功能将在后文作详细说明。
+
+接下来我们就可以添加第一道题目了。
