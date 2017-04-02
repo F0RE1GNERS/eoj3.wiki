@@ -15,6 +15,10 @@ apt-get install libmysqlclient-dev
 Listen 8000
 <VirtualHost *:8000>
     ServerName www.yourdomain.com
+    Alias /static/ /home/eoj3/static/
+    <Directory /home/eoj3/static>
+        Require all granted
+    </Directory>
     WSGIScriptAlias / /home/eoj3/eoj3/wsgi.py
     <Directory /home/eoj3/eoj3>
         <Files wsgi.py>
