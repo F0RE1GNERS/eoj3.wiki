@@ -1,8 +1,16 @@
 这里将简述 eoj3 复杂的安装过程。
 
-1. 准备工作：安装 apache2、mysql、python3 等。
-2. 安装 wsgi: `apt-get install libapache2-mod-wsgi-py3`。
-3. 创建 apache2 配置文件：`vim /etc/apache2/sites-available/eoj.conf`:
+1. 准备工作：安装 apache2、mysql、python3、wsgi、sass 等。
+如果你和我一样用的是 Ubuntu 14.04 的话，
+```
+apt-get install apache2 mysql-server git python3-pip
+apt-get install libapache2-mod-wsgi-py3
+apt-get install ruby-sass
+apt-get install libmysqlclient-dev
+```
+2. clone 项目。
+3. 安装相关包：`pip3 install -r requirements.txt`。
+4. 创建 apache2 配置文件：`vim /etc/apache2/sites-available/eoj.conf`:
 ```
 Listen 8000
 <VirtualHost *:8000>
@@ -15,8 +23,8 @@ Listen 8000
     </Directory>
 </VirtualHost>
 ```
-4. `cp local_settings.example.py local_settings.py`。修改密钥。
-5. 创建目录 data, generate 和 upload，打开权限。
+5. `cp local_settings.example.py local_settings.py`。修改密钥。
+6. 创建目录 data, generate 和 upload，打开权限。
 ```
 mkdir data upload generate
 chgrp -R www-data data
@@ -26,16 +34,8 @@ chmod -R g+w upload
 chgrp -R www-data generate
 chmod -R g+w generate
 ```
-6. 编译 scss：
+7. MySQL 迁移：
 ```
-sudo apt-get install ruby-sass
-cd static/css
-scss main.scss:main.css
-```
-7. 终于，开始安装 Python 相关包：`pip3 install -r requirements.txt`。
-8. MySQL 迁移：
-```
-apt-get install libmysqlclient-dev
 mysql -u root -p
 set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关）
 CREATE DATABASE eoj DEFAULT CHARACTER SET utf8;
@@ -43,7 +43,7 @@ DROP DATABASE eoj;   (in case you want to delete)
 python3 manage.py makemigrations
 python3 manage.py migrate
 ```
-9. 启动！
+8. 启动！
 ```
 a2ensite eoj
 service apache2 reload
