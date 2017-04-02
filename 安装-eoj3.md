@@ -4,11 +4,9 @@
 2. 安装 wsgi: `apt-get install libapache2-mod-wsgi-py3`。
 3. 创建 apache2 配置文件：`vim /etc/apache2/sites-available/eoj.conf`:
 ```
-<VirtualHost *:80>
+Listen 8000
+<VirtualHost *:8000>
     ServerName www.yourdomain.com
-    <Directory /home/eoj3/static>
-        Require all granted
-    </Directory>
     WSGIScriptAlias / /home/eoj3/eoj3/wsgi.py
     <Directory /home/eoj3/eoj3>
         <Files wsgi.py>
@@ -17,14 +15,16 @@
     </Directory>
 </VirtualHost>
 ```
-4. `cp local_settings.example.py local_settings.py`。记住一定要修改密钥。
-5. 创建目录 data 和 upload，打开权限。
+4. `cp local_settings.example.py local_settings.py`。修改密钥。
+5. 创建目录 data, generate 和 upload，打开权限。
 ```
-mkdir data upload
+mkdir data upload generate
 chgrp -R www-data data
 chmod -R g+w data
 chgrp -R www-data upload
 chmod -R g+w upload
+chgrp -R www-data generate
+chmod -R g+w generate
 ```
 6. 编译 scss：
 ```
