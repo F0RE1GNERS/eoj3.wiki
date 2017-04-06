@@ -38,8 +38,9 @@ chmod -R g+w upload
 chgrp -R www-data generate
 chmod -R g+w generate
 ```
-7. MySQL 迁移：
+7. css 和 MySQL 迁移：
 ```
+cd static/css && scss main.scss:main.css
 mysql -u root -p
 set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关）
 CREATE DATABASE eoj DEFAULT CHARACTER SET utf8;
