@@ -45,6 +45,18 @@ DROP DATABASE eoj;   (in case you want to delete)
 python3 manage.py makemigrations
 python3 manage.py migrate
 ```
+同时配置 Apache：
+```
+// mpm_prefork.conf
+<IfModule mpm_prefork_module>
+        StartServers                     5
+        MinSpareServers           5
+        MaxSpareServers          10
+        MaxRequestWorkers         20
+        ServerLimit             20
+        MaxConnectionsPerChild   0
+</IfModule>
+```
 8. 启动！
 ```
 a2ensite eoj
