@@ -3,10 +3,7 @@
 1. 准备工作：安装 apache2、mysql、python3、wsgi、sass 等。
 如果你和我一样用的是 Ubuntu 14.04 的话，
 ```
-apt-get install apache2 mysql-server git python3-pip
-apt-get install libapache2-mod-wsgi-py3
-apt-get install ruby-sass
-apt-get install libmysqlclient-dev
+apt-get install apache2 mysql-server git python3-pip libapache2-mod-wsgi-py3 ruby-sass libmysqlclient-dev
 ```
 2. clone 项目。
 3. 安装相关包：`pip3 install -r requirements.txt`。
