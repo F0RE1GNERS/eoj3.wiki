@@ -39,7 +39,7 @@ chmod -R g+w generate
 ```
 cd static/css && scss main.scss:main.css
 mysql -u root -p
-set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关）
+set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关，修改 my.cnf 永久生效）
 CREATE DATABASE eoj DEFAULT CHARACTER SET utf8;
 DROP DATABASE eoj;   (in case you want to delete)
 python3 manage.py makemigrations
