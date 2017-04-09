@@ -16,6 +16,8 @@ Listen 8000
     <Directory /home/eoj3/static>
         Require all granted
     </Directory>
+    WSGIDaemonProcess ecnuoj.com processes=20 threads=15 display-name=%{GROUP}
+    WSGIProcessGroup ecnuoj.com
     WSGIScriptAlias / /home/eoj3/eoj3/wsgi.py
     <Directory /home/eoj3/eoj3>
         <Files wsgi.py>
