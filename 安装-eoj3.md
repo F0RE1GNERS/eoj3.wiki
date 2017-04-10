@@ -9,14 +9,21 @@ apt-get install apache2 mysql-server git python3-pip libapache2-mod-wsgi-py3 rub
 3. 安装相关包：`pip3 install -r requirements.txt`。
 4. 创建 apache2 配置文件：`vim /etc/apache2/sites-available/eoj.conf`:
 ```
-Listen 8000
-<VirtualHost *:8000>
-    ServerName www.yourdomain.com
+Listen 8001
+<VirtualHost *:8001>
     Alias /static/ /home/eoj3/static/
+    Alias /upload/ /home/eoj3/upload/
+    Alias /generate/ /home/eoj3/generate/
     <Directory /home/eoj3/static>
         Require all granted
     </Directory>
-    WSGIDaemonProcess ecnuoj.com processes=20 threads=15 display-name=%{GROUP}
+    <Directory /home/eoj3/upload>
+        Require all granted
+    </Directory>
+    <Directory /home/eoj3/generate>
+        Require all granted
+    </Directory>
+    WSGIDaemonProcess ecnuoj.com processes=8 threads=30 display-name=%{GROUP}
     WSGIProcessGroup ecnuoj.com
     WSGIScriptAlias / /home/eoj3/eoj3/wsgi.py
     <Directory /home/eoj3/eoj3>
