@@ -47,6 +47,7 @@ chmod -R g+w generate
 7. css 和 MySQL 迁移：
 ```
 cd static/css && scss main.scss:main.css
+进入 static/js wget https://github.com/mathjax/MathJax/archive/2.7.1.zip。解压。确认在 static/js/mathjax 目录下有 MathJax.js 文件。
 mysql -u root -p
 set global max_connections = 1000;  （最大连接数与预期负载和负载能力有关，修改 my.cnf 永久生效）
 CREATE DATABASE eoj DEFAULT CHARACTER SET utf8;
