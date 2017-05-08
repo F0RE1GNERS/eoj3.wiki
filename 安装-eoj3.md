@@ -14,6 +14,7 @@ Listen 8001
     Alias /static/ /home/eoj3/static/
     Alias /upload/ /home/eoj3/upload/
     Alias /generate/ /home/eoj3/generate/
+    Alias /media/ /home/eoj3/media/
     <Directory /home/eoj3/static>
         Require all granted
     </Directory>
@@ -21,6 +22,9 @@ Listen 8001
         Require all granted
     </Directory>
     <Directory /home/eoj3/generate>
+        Require all granted
+    </Directory>
+    <Directory /home/eoj3/media>
         Require all granted
     </Directory>
     WSGIDaemonProcess ecnuoj.com processes=8 threads=30 display-name=%{GROUP}
