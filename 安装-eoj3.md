@@ -40,7 +40,9 @@ Listen 8001
 5. `cp local_settings.example.py local_settings.py`。修改密钥。
 6. 创建目录 data, generate 和 upload，打开权限。
 ```
-mkdir data upload generate
+mkdir data upload generate media
+chgrp -R www-data media
+chmod -R g+w media
 chgrp -R www-data data
 chmod -R g+w data
 chgrp -R www-data upload
@@ -61,7 +63,7 @@ python3 manage.py migrate
 ```
 同时配置 Apache：
 ```
-// mpm_prefork.conf
+// if using prefork mode, mpm_prefork.conf
 <IfModule mpm_prefork_module>
         StartServers                     5
         MinSpareServers           5
