@@ -73,6 +73,11 @@ python3 manage.py migrate
         MaxConnectionsPerChild   0
 </IfModule>
 ```
+修改`/etc/apache2/envvars`
+取消这行的注释来让 Apache 使用系统的 locale 设置
+```
+#. /etc/default/locale
+```
 8. 启动！
 ```
 a2ensite eoj
