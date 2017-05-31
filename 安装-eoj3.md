@@ -4,6 +4,7 @@
 如果你和我一样用的是 Ubuntu 14.04 的话，
 ```
 apt-get install apache2 mysql-server git python3-pip libapache2-mod-wsgi-py3 ruby-sass libmysqlclient-dev
+apt-get install similarity-tester // for clone detection
 ```
 2. clone 项目。
 3. 安装相关包：`pip3 install -r requirements.txt`。
